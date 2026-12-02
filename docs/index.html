@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Carlo S. Villalona, LPT, PhD">
+<meta name="robots" content="noindex">
+<meta name="description" content="Class site for BSED 2213 Introduction to Linguistics, BSEd major in English, UPHSD Molino Campus, 2nd Semester AY 2026–2027.">
+<title>Introduction to Linguistics · BSED 2213</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#5c0f1c;        /* hero and footer ground */
+  --plum-2:#74182a;
+  --ink:#241517;
+  --muted:#6a5759;
+  --paper:#ffffff;
+  --card:#ffffff;
+  --line:#e7d8d6;
+  --marigold:#f2b705;    /* live sessions, primary actions */
+  --teal-soft:#f8efee;   /* pale maroon tint for notes */
+  --gold-soft:#fdf1cf;
+  --display:"Public Sans",system-ui,sans-serif;
+  --head:"Source Serif 4",Georgia,serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.12;margin:0;letter-spacing:-.012em}
+p{margin:0 0 1em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(92,15,28,.97);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.nav .brand{font-family:var(--display);font-weight:700;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{display:block;padding:7px 9px;border-radius:999px;font-family:var(--display);font-size:14px;text-decoration:none;color:#f4e0dd;white-space:nowrap}
+.nav li a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav li a.on{background:var(--marigold);color:var(--plum)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--plum);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:64px}
+.hero .course{font-family:var(--display);font-size:16px;color:#f1d9d6;margin-bottom:22px}
+.hero .course b{color:var(--marigold);font-weight:700}
+.hero h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:700;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero h1 .l2{color:var(--marigold)}
+.hero .lede{font-size:1.15rem;color:#f8eae8;max-width:34em;margin:26px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;font-size:16px;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer}
+.btn.solid{background:var(--marigold);color:var(--plum)}
+.btn.solid:hover{background:#ffc933}
+.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.btn.dark{background:var(--plum);color:#fff}
+.btn.dark:hover{background:var(--plum-2)}
+.btn.line{border-color:var(--plum);color:var(--plum);background:transparent}
+.btn.line:hover{background:var(--plum);color:#fff}
+
+.onion{width:100%;max-width:440px;justify-self:end}
+.onion text{font-family:var(--display);font-size:13px;fill:#fff}
+.onion .cap{font-size:12px;fill:#f1d9d6}
+.onion circle{transform-origin:220px 220px;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.onion circle:nth-of-type(2){animation-delay:.08s}
+.onion circle:nth-of-type(3){animation-delay:.16s}
+.onion circle:nth-of-type(4){animation-delay:.24s}
+.onion circle:nth-of-type(5){animation-delay:.32s}
+@keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.onion circle{animation:none}html{scroll-behavior:auto}}
+
+.notice{background:var(--gold-soft);border-bottom:1px solid #ecd48a;color:var(--ink)}
+.notice .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding-top:16px;padding-bottom:16px;font-size:16.5px;line-height:1.45}
+.notice strong{font-family:var(--display);color:var(--plum)}
+.facts{background:var(--plum-2);color:#fff;border-top:4px solid var(--marigold)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.facts div{padding:22px 20px 22px 0;border-right:1px solid rgba(255,255,255,.14);margin-right:20px}
+.facts div:last-child{border:0;margin:0}
+.facts dt{font-family:var(--display);font-size:14px;color:#f1d9d6;margin-bottom:4px}
+.facts dd{margin:0;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.3}
+dl{margin:0}
+
+/* ---------- sections ---------- */
+section{padding:84px 0 12px}
+.head{max-width:44em;margin-bottom:34px}
+.head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;margin-bottom:12px}
+.head p{color:var(--muted);margin:0}
+h3{font-size:1.3rem;font-weight:700}
+.tag{display:inline-block;font-family:var(--display);font-size:13.5px;font-weight:700;padding:3px 11px;border-radius:999px;line-height:1.5}
+.tag.live{background:var(--marigold);color:var(--plum)}
+.tag.self{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.tag.due{background:var(--plum);color:#fff}
+.tag.a{background:var(--gold-soft);color:var(--plum)}
+.tag.b{background:var(--gold-soft);color:var(--plum)}
+.tag.c{background:var(--gold-soft);color:var(--plum)}
+
+/* start here */
+.start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.doc{box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;text-decoration:none;transition:border-color .15s,transform .15s}
+.doc:hover{border-color:var(--plum);transform:translateY(-2px)}
+.doc h3{margin-bottom:8px}
+.doc p{font-size:16px;color:var(--muted);margin:0 0 18px}
+.doc .go{margin-top:auto;font-family:var(--display);font-weight:700;font-size:15px;color:var(--plum);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+.doc.first{grid-row:span 2;background:var(--plum);color:#fff;border-color:var(--plum);justify-content:flex-end;min-height:300px}
+.doc.first h3{font-size:2rem}
+.doc.first p{color:#f4e0dd;font-size:17px}
+.doc.first .go{color:var(--marigold)}
+.doc.first .n{font-family:var(--display);font-size:15px;color:var(--marigold);margin-bottom:auto}
+
+/* schedule */
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.week{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.week header{padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.week header .wk{font-family:var(--head);font-weight:700;font-size:1.5rem}
+.week header .dt{font-family:var(--display);font-size:15px;color:var(--muted)}
+.week h4{font-size:1.05rem;font-weight:700;line-height:1.25;margin-top:10px}
+.slot{padding:14px 20px;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.45}
+.slot:last-child{border:0}
+.slot .when{font-family:var(--display);font-size:14px;color:var(--muted);display:block;margin:6px 0 2px}
+.slot.liveb{background:var(--gold-soft)}
+.slot.dueb{background:#fcf7f6;margin-top:auto}
+.slot.dueb .tag{border-radius:8px;margin-bottom:4px}
+.slot b{font-family:var(--display)}
+.exams{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.exam{background:var(--plum);color:#fff;border-radius:var(--r);padding:22px 24px}
+.exam h3{margin:12px 0 4px;font-size:1.4rem}
+.exam .xd{margin:0;font-family:var(--display);color:var(--marigold);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;font-family:var(--display);font-size:15px;color:var(--muted)}
+
+/* modules */
+.mods{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mod{display:grid;grid-template-columns:64px 1fr auto auto;gap:18px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);text-decoration:none}
+.mod:last-child{border:0}
+.mod:hover{background:#fdf9f8}
+.mod .no{font-family:var(--head);font-weight:700;font-size:1.7rem;color:var(--plum)}
+.mod .t{font-family:var(--head);font-weight:700;font-size:1.1rem;line-height:1.25}
+.mod .s{font-size:15.5px;color:var(--muted);display:block;font-family:var(--body);font-weight:400;margin-top:3px}
+.mod .open{font-family:var(--display);font-weight:700;font-size:15px;color:var(--plum);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--marigold);text-decoration-thickness:2px;white-space:nowrap}
+.mod.zero,.mod.zero:hover{background:var(--gold-soft)}
+.wkrow{padding:10px 22px;background:#f6eceb;font-family:var(--display);font-weight:700;font-size:15px;border-bottom:1px solid var(--line)}
+
+/* tasks */
+.tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.task .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.task .pct{font-family:var(--head);font-weight:700;font-size:2rem;color:var(--plum);white-space:nowrap}
+.task h3{margin-bottom:10px}
+.task p{font-size:16.5px}
+.task .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.note{background:var(--teal-soft);border-radius:var(--r);padding:18px 22px;margin-top:16px;font-size:16.5px}
+.note b{font-family:var(--display)}
+
+/* conference */
+.conf{background:var(--plum);color:#fff;margin-top:84px;padding:84px 0}
+.conf .head p{color:#f4e0dd}
+.strands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.strand{background:#fff;color:var(--ink);border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
+.strand .who{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-family:var(--display);font-size:15px;color:var(--muted)}
+.strand h3{margin-bottom:10px;font-size:1.2rem;line-height:1.2}
+.strand p{font-size:16px}
+.strand details{margin:0 0 16px;font-size:15.5px}
+.strand summary{font-family:var(--display);font-weight:700;cursor:pointer;color:var(--plum)}
+.strand ol{margin:10px 0 0;padding-left:20px}
+.strand li{margin-bottom:6px}
+.strand .btn{margin-top:auto;text-align:center;font-size:15px;padding:11px 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>*,.three>*{min-width:0}
+.panel code{overflow-wrap:anywhere}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:26px}
+.panel h3{margin-bottom:14px}
+.run{list-style:none;margin:0;padding:0;font-size:16px}
+.run li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.run li:last-child{border:0}
+.run .tm{font-family:var(--display);font-weight:700;color:var(--marigold)}
+.rules{margin:0;padding-left:20px;font-size:16.5px}
+.rules li{margin-bottom:8px}
+.rub{width:100%;border-collapse:collapse;font-size:16px}
+.rub td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.rub td:last-child{text-align:right;font-family:var(--display);font-weight:700;color:var(--marigold);width:56px}
+.rub tr:last-child td{border:0;font-family:var(--display);font-weight:700}
+.fine{margin:16px 0 0;font-size:16px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.12);padding:2px 7px;border-radius:6px}
+
+/* ---------- about, outcomes, the field ---------- */
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.about .prose p{max-width:38em}
+.about .prose p:first-child{font-size:1.18rem;line-height:1.55}
+.aside{border-left:4px solid var(--marigold);padding:4px 0 4px 22px}
+.aside h3{font-size:1.1rem;margin-bottom:8px}
+.aside p{font-size:16.5px}
+.aside ul{margin:0 0 18px;padding-left:18px;font-size:16px}
+.aside li{margin-bottom:4px}
+.sub{font-size:1.45rem;font-weight:700;margin:52px 0 8px}
+.subp{color:var(--muted);max-width:44em;margin:0 0 22px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.level{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--plum);border-radius:var(--r);padding:22px 24px}
+.level .lv{font-family:var(--display);font-size:14px;font-weight:700;color:var(--muted)}
+.level h3{margin:4px 0 8px}
+.level p{margin:0;font-size:16.5px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 0 0;padding:0;font-family:var(--display);font-weight:700;font-size:15px}
+.chain li{background:var(--plum);color:#fff;padding:9px 16px;border-radius:999px;display:flex;align-items:center}
+.chain li:not(:last-child)::after{content:"";width:0;height:0;border:5px solid transparent;border-left:7px solid var(--marigold);margin-left:10px;margin-right:-8px}
+.chain li:last-child{background:var(--marigold);color:var(--plum)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;font-family:var(--display);font-size:14.5px}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+.clos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--line)}
+.clos li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.clos .n{font-family:var(--display);font-weight:700;font-size:14px;color:var(--plum);background:var(--gold-soft);border-radius:8px;padding:4px 0;text-align:center;align-self:start}
+.clos b{font-family:var(--head);font-size:1.08rem;display:block;margin-bottom:2px}
+.clos span{font-size:16px;color:#3d2c2e}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.theme .lv{font-family:var(--display);font-size:14px;font-weight:700;color:var(--muted)}
+.theme h3{font-size:1.12rem;line-height:1.25;margin:4px 0 10px}
+.theme ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.5}
+.theme li{margin-bottom:5px}
+.qs{margin:0;padding-left:26px;columns:2;column-gap:44px;font-size:16.5px}
+.qs li{break-inside:avoid;margin-bottom:12px;padding-left:4px}
+.qs li::marker{font-family:var(--display);font-weight:700;color:var(--plum)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:99px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:76px 1fr;gap:48px;padding:0 0 22px;position:relative}
+.tl li::before{content:"";position:absolute;left:93px;top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--plum)}
+.tl li.pivot::before{background:var(--marigold)}
+.tl .yr{font-family:var(--head);font-weight:700;font-size:1.35rem;color:var(--plum);text-align:right;line-height:1.3}
+.tl b{font-family:var(--head);font-size:1.08rem;display:block}
+.tl span{font-size:16px;color:#3d2c2e;display:block;max-width:44em}
+.scholars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px}
+.scholars h3{font-size:1.05rem;padding-bottom:8px;border-bottom:2px solid var(--plum);margin-bottom:10px}
+.scholars ul{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.45}
+.scholars li{padding:6px 0;border-bottom:1px solid var(--line)}
+.scholars li b{font-family:var(--display);font-weight:600;display:block}
+.scholars li span{color:var(--muted)}
+.bm{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.bm th{font-family:var(--display);font-size:14px;text-align:left;background:var(--plum);color:#fff;padding:12px 16px}
+.bm td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.bm td:first-child{font-family:var(--display);font-weight:600;width:27%}
+.bm .loc{background:#fcf7f6;font-family:var(--display);font-weight:700;font-size:14px;color:var(--plum)}
+.bmnote{font-size:15px;color:var(--muted);margin:10px 0 0}
+.regs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+/* professor */
+.prof{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
+.portrait{position:relative;margin:0 14px 14px 0}
+.portrait::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:3px solid var(--marigold);border-radius:var(--r)}
+.portrait img{position:relative;display:block;width:100%;height:auto;border-radius:var(--r);background:var(--plum)}
+.prof .role{font-family:var(--display);font-weight:600;color:var(--plum);margin:6px 0 18px}
+.prof h3.nm{font-size:1.9rem}
+.prof .bio p{max-width:40em}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:26px}
+.creds h4{font-family:var(--display);font-size:14px;font-weight:700;color:var(--muted);letter-spacing:0;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--plum)}
+.creds ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.45}
+.creds li{padding:7px 0;border-bottom:1px solid var(--line)}
+.creds li span{display:block;font-family:var(--display);font-size:14px;color:var(--muted)}
+
+/* profile */
+.profile{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.sheet h3{margin-bottom:14px}
+.fields{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-size:16px}
+.fields li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
+.steps{margin:0 0 22px;padding-left:22px}
+.steps li{margin-bottom:8px}
+.profile .note{margin-top:24px}
+
+/* readings */
+.read details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+.read summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-family:var(--display);font-weight:700;font-size:1.15rem}
+.read summary::-webkit-details-marker{display:none}
+.read summary small{font-weight:400;font-size:15px;color:var(--muted)}
+.read summary::after{content:"+";font-size:1.6rem;font-weight:400;color:var(--plum);line-height:1}
+.read details[open] summary::after{content:"\2212"}
+.read ol{margin:0;padding:0 24px 18px 46px;font-size:16.5px}
+.read li{padding:10px 0;border-top:1px solid var(--line)}
+.read li a{font-family:var(--display);font-weight:700;font-size:15px;color:var(--plum);text-underline-offset:4px;text-decoration-color:var(--marigold);text-decoration-thickness:2px;white-space:nowrap}
+.read .opt{font-family:var(--display);font-size:13.5px;color:var(--muted)}
+
+/* grading */
+.bars{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 26px}
+.bar{display:grid;grid-template-columns:minmax(220px,1.3fr) 2fr 56px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar:last-child{border:0}
+.bar .nm{font-family:var(--head);font-weight:700;font-size:1.02rem;line-height:1.25}
+.bar .nm small{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--muted)}
+.bar .track{height:14px;background:#f6eceb;border-radius:999px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--plum);border-radius:999px}
+.bar.big .track i{background:var(--marigold)}
+.bar .v{font-family:var(--head);font-weight:700;font-size:1.3rem;text-align:right}
+.stds{columns:2;column-gap:40px;margin:14px 0 0;padding-left:20px;font-size:16.5px}
+.stds li{break-inside:avoid;margin-bottom:6px}
+
+/* policies */
+.pols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pol{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;font-size:16.5px}
+.pol h3{margin-bottom:12px}
+.pol ul{margin:0;padding-left:20px}
+.pol li{margin-bottom:8px}
+.pol b{font-family:var(--display)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6eceb;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-family:var(--display);font-size:15px;word-break:break-all}
+.mail button{font-family:var(--display);font-weight:700;font-size:14px;border:0;background:var(--plum);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* quote and footer */
+.quote{padding:96px 0}
+.quote blockquote{margin:0;max-width:22em;font-family:var(--head);font-weight:600;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.16;letter-spacing:-.02em}
+.quote blockquote mark{background:linear-gradient(transparent 62%,var(--marigold) 62%);color:inherit}
+.quote cite{display:block;margin-top:20px;font-style:normal;font-family:var(--display);font-size:15px;color:var(--muted)}
+footer{background:var(--plum);color:#f1d9d6;padding:36px 0;font-size:15.5px}
+footer p{margin:0;max-width:52em}
+
+@media (max-width:920px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px}
+  .onion{justify-self:start;max-width:340px}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .facts div{border:0;margin:0;padding:16px 12px 16px 0}
+  .prof,.creds,.about,.levels,.clos,.themes,.scholars,.regs,.start,.weeks,.exams,.tasks,.strands,.two,.profile,.pols{grid-template-columns:1fr}
+  .doc.first{grid-row:auto;min-height:0}
+  .doc.first .n{margin-bottom:28px}
+  .mod{grid-template-columns:44px 1fr;gap:6px 14px}
+  .mod .tag,.mod .open{grid-column:2;justify-self:start}
+  .bar{grid-template-columns:1fr 52px}
+  .bar .track{grid-column:1/-1;grid-row:2}
+  .portrait{max-width:260px}
+  .fields,.stds,.qs{columns:1}
+  .tl::before{left:63px}.tl li{grid-template-columns:48px 1fr;gap:34px}.tl li::before{left:57px}.tl .yr{font-size:1.05rem}
+  .bm thead{display:none}.bm,.bm tbody,.bm tr,.bm td{display:block;width:100%!important}.bm td{border-top:0;padding:4px 16px}.bm tr{border-top:1px solid var(--line);padding:10px 0}
+  section{padding-top:60px}
+  .nav .brand{display:none}
+  .nav ul{margin-left:-8px}
+}
+@media (max-width:480px){body{font-size:17px}.wrap{padding:0 16px}.facts .wrap{grid-template-columns:1fr}}
+
+/* ---------- additions for MAEEMNGT 2211 ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero.banner{padding:0}
+.hero.banner picture{display:block;max-width:1400px;margin:0 auto}
+.bannerimg{display:block;width:100%;height:auto}
+.hero.banner .wrap{display:block;padding-top:22px;padding-bottom:34px}
+.hero.banner .btns{justify-content:center}
+.hero.banner .mobtext{display:none}
+.hero.banner .lede{margin:10px 0 22px;font-size:1.05rem}
+.hero.banner .course{margin-bottom:0}
+@media (max-width:700px){.hero.banner .mobtext{display:block}.hero.banner .btns{justify-content:flex-start}.hero.banner .wrap{padding-top:18px}}
+
+
+.dom{width:100%;max-width:440px;justify-self:end}
+.dom text{font-family:var(--display);font-size:12.5px;fill:#fff;font-weight:600}
+.dom .cap{font-size:12px;fill:#f1d9d6;font-weight:400}
+.dom line{stroke:rgba(255,255,255,.28);stroke-width:2}
+.dom g{transform-origin:220px 205px;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.dom g:nth-of-type(2){animation-delay:.08s}.dom g:nth-of-type(3){animation-delay:.16s}.dom g:nth-of-type(4){animation-delay:.24s}.dom g:nth-of-type(5){animation-delay:.32s}.dom g:nth-of-type(6){animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){.dom g{animation:none}}
+.slot .sub{font-family:var(--display);font-weight:700;font-size:14px;color:var(--plum);white-space:nowrap;text-underline-offset:3px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+.week.now{border-color:var(--plum);box-shadow:0 0 0 2px var(--plum)}
+.week.now header .wk::after{content:"This week";font-family:var(--display);font-size:13px;font-weight:700;background:var(--marigold);color:var(--plum);padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.exam p{margin:8px 0 0;font-size:16px;color:#f8eae8}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.run.sm li{grid-template-columns:96px 1fr;font-size:15.5px}
+.panel .sm-note{font-size:15px;color:#f1d9d6;margin:12px 0 0}
+.conf h3.csub{font-size:1.45rem;margin:44px 0 18px}
+.strand .sub2{font-size:15px;color:var(--muted);margin:0 0 12px}
+.strand details{margin-bottom:0}
+.task .pct small{display:block;font-family:var(--display);font-size:13px;font-weight:600;color:var(--muted);text-align:right;line-height:1.2}
+.tbtns{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}.tbtns .btn{font-size:15px;padding:10px 20px}
+.task .go{display:inline-block;font-family:var(--display);font-weight:700;font-size:15px;color:var(--plum);text-underline-offset:4px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+.gradegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gradegrid h3{margin:0 0 12px}
+.formula{font-family:var(--head);font-weight:700;font-size:1.25rem;color:var(--plum)}
+.scale{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+.scale td{padding:7px 0;border-bottom:1px solid var(--line)}
+.scale td:nth-child(2){font-family:var(--display);font-weight:700;text-align:center;width:70px}
+.scale td:last-child{text-align:right;color:var(--muted)}
+.themes .theme .dm{font-family:var(--display);font-size:13.5px;color:var(--plum);background:var(--gold-soft);border-radius:8px;padding:3px 9px;display:inline-block;margin-bottom:10px}
+.note a,.subp a,.head a{color:var(--plum);text-underline-offset:3px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+@media (max-width:920px){.start .doc{grid-column:auto!important}.three,.gradegrid{grid-template-columns:1fr}.dom{justify-self:start;max-width:340px}}
+/* ---------- additions for BSED 2213 ---------- */
+.hero.banner .titleblock{text-align:center;max-width:50em;margin:0 auto}
+.hero.banner .titleblock .course{margin:0 0 8px}
+.hero.banner h1.ttl{font-size:clamp(2rem,4.4vw,3.2rem)}
+.hero.banner .titleblock .lede{margin:12px auto 24px;max-width:38em}
+@media (max-width:700px){.hero.banner .titleblock{text-align:left}}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.term header{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:#fcf7f6}
+.term header .wk{font-family:var(--display);font-size:14px;font-weight:700;color:var(--muted)}
+.term header h3{margin-top:4px}
+.wkslot{padding:14px 20px;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.45}
+.wkslot:last-child{border:0}
+.wkslot .w{font-family:var(--display);font-weight:700;font-size:14px;color:var(--plum);display:block;margin-bottom:2px}
+.wkslot .out{display:block;font-family:var(--display);font-size:14px;color:var(--muted);margin-top:4px}
+.wkslot.ex{background:var(--plum);color:#fff;margin-top:auto}
+.wkslot.ex .w{color:var(--marigold)}
+.wkslot.ex b{font-family:var(--display)}
+.mod{grid-template-columns:64px 1fr auto auto}
+.mod .open+.open{margin-left:0}
+.mod .open.soft{color:var(--muted);text-decoration-color:var(--line)}
+.refs{margin:0;padding-left:22px;font-size:16.5px}
+.refs li{margin-bottom:12px;padding-left:2px}
+.consult{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:920px){.roadmap,.consult{grid-template-columns:1fr}.mod .open{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">BSED 2213</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#professor">Professor</a></li>
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#grading">Grading</a></li>
+      <li><a href="#readings">Readings</a></li>
+      <li><a href="#consultation">Consultation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero banner" id="top">
+  <picture>
+    <source media="(max-width:700px)" srcset="assets/hero-sm.jpg">
+    <img class="bannerimg" src="assets/hero.jpg" width="2000" height="667" alt="An open book on a library desk with a glowing globe rising from its pages, surrounded by symbols of language study: speech bubbles in different scripts, a syntax tree, sound waves, an ear, lips with the phonetic symbols p, t and k, a brain, a magnifying glass, and a group of people joined by puzzle pieces.">
+  </picture>
+  <div class="wrap">
+    <div class="titleblock">
+      <p class="course"><b>BSED 2213</b> &nbsp;3 units &nbsp;|&nbsp; 2nd Semester, AY 2026–2027</p>
+      <h1 class="ttl">Introduction to Linguistics</h1>
+      <p class="lede">Class site for BSEd major in English students at the University of Perpetual Help System DALTA, Molino Campus. Everything you need for the semester is here: what the course covers, the 18-week roadmap, the weekly modules, and how you are graded.</p>
+    </div>
+    <div class="btns">
+      <a class="btn solid" href="#start">Start here</a>
+      <a class="btn ghost" href="#roadmap">See the 18 weeks</a>
+      <a class="btn ghost" href="#modules">Go to the modules</a>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <dl class="wrap">
+    <div><dt>Course</dt><dd>BSED 2213 · 3 units<br>No prerequisite</dd></div>
+    <div><dt>Semester</dt><dd>2nd Semester, AY 2026–2027<br>18 weeks, 3 hours a week</dd></div>
+    <div><dt>Professor</dt><dd>Carlo S. Villalona, LPT, PhD</dd></div>
+    <div><dt>Major exams</dt><dd>Prelim, Week 6<br>Midterm, Week 12 · Final, Week 18</dd></div>
+  </dl>
+</div>
+
+<aside class="notice" aria-label="Important note on deadlines"><div class="wrap">
+  <strong>This website is the official reference for dates.</strong>
+  <span>If a date or deadline in a module, a slide deck, or any other file differs from what is shown here, follow this website.</span>
+</div></aside>
+
+<main>
+
+<!-- ============ ABOUT ============ -->
+<section id="about"><div class="wrap">
+  <div class="head">
+    <h2>About the course</h2>
+    <p>Linguistics is the scientific study of human language. This course looks at how it works, from single sounds to whole conversations, and what that means for teaching English in Philippine classrooms.</p>
+  </div>
+  <div class="about">
+    <div class="prose">
+      <p>This course gives you an overview of linguistics as a discipline: how it developed, how language is structured at each of its levels, and why all of this matters to English language teaching.</p>
+      <p>You will study the core areas of the field: phonetics and phonology, morphology, syntax, semantics, and pragmatics. You will then look at language acquisition, language variation and change, World Englishes and Philippine English, language and power, and the ethics of studying language.</p>
+      <p>You won't just memorize terms. You will work with real spoken, written, and signed language data. You will transcribe Philippine English speech in the IPA, take words and sentences apart, interpret meaning in context, and run searches on free corpus tools. By Week 17 you will use what you have learned to design a learning material of your own.</p>
+    </div>
+    <div class="aside">
+      <h3>Why it matters to an English teacher</h3>
+      <p>Every English lesson relies on some idea of how language works, whether it's a pronunciation drill, a grammar point, or advice on what sounds polite. Linguistics helps you check those ideas against evidence. It also helps you respond fairly to the many languages your future learners bring into the room.</p>
+      <h3>Where the course sits</h3>
+      <p>BSED 2213 is a professional course in the BSEd major in English program and follows CHED CMO No. 75, s. 2017. It lays the groundwork for later courses on the structure of English, language acquisition, and language teaching.</p>
+      <h3>The areas you will study</h3>
+      <ul>
+        <li>Phonetics and phonology: sounds</li>
+        <li>Morphology: words</li>
+        <li>Syntax: sentences</li>
+        <li>Semantics and pragmatics: meaning and use</li>
+        <li>Language acquisition</li>
+        <li>Sociolinguistics and Philippine English</li>
+        <li>Language change, power, and ethics</li>
+        <li>Linguistic data and corpus tools</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">How the semester is built</h3>
+  <p class="subp">The course moves through three terms, each ending in a major examination. You start with what language is, then take its structure apart, and finish by seeing it at work in society.</p>
+  <div class="levels">
+    <article class="level"><span class="lv">Prelim · Weeks 1–6</span><h3>Foundations</h3><p>What language is, what makes human language different, how signs carry meaning, and how speech sounds are made and organized.</p></article>
+    <article class="level"><span class="lv">Midterm · Weeks 7–12</span><h3>Structure of language</h3><p>How words are built, how sentences are put together, how meaning depends on context, how we acquire language, and how language varies across society.</p></article>
+    <article class="level"><span class="lv">Finals · Weeks 13–18</span><h3>Language in society</h3><p>How languages change and come into contact, how language carries power, how to study it ethically, and how to analyze real language data.</p></article>
+  </div>
+  <ol class="chain" aria-label="Course progression">
+    <li>Sounds</li><li>Words</li><li>Sentences</li><li>Meaning</li><li>Acquisition</li><li>Society</li><li>Change</li><li>Power</li><li>Ethics</li><li>Data</li><li>Your own material</li>
+  </ol>
+
+  <h3 class="sub">How it is taught</h3>
+  <p class="subp">Each three-hour week combines a short lecture-discussion with hands-on work on language data.</p>
+  <ul class="chips">
+    <li>Interactive lecture-discussion</li><li>Human vs. animal communication comparison</li><li>Design-feature classification task</li><li>Sign analysis</li><li>Think-pair-share</li><li>IPA transcription of Philippine English speech</li><li>Word analysis</li><li>Sentence parsing</li><li>Scenario analysis</li><li>Video-based discussion</li><li>Kachru's Three Circles mapping</li><li>Historical comparison task</li><li>Critical text analysis</li><li>Ethical case analysis</li><li>Corpus search with free online tools</li><li>Design of a linguistics-informed learning material</li>
+  </ul>
+
+  <h3 class="sub" id="outcomes">Course learning outcomes</h3>
+  <p class="subp">By the end of the course, you should be able to do the following, as stated in the approved syllabus.</p>
+  <ol class="clos">
+    <li><span class="n">CLO 1</span><div><b>Outcome-Based Education</b><span>Articulate the core principles and philosophy of Outcome-Based Education (OBE) with clarity and integrity, demonstrating a deep commitment to learner-centered, values-driven instruction that upholds academic excellence and social responsibility.</span></div></li>
+    <li><span class="n">CLO 2</span><div><b>Concepts and theories</b><span>Explain fundamental concepts and theories in linguistics by describing the nature of human language and its core components, including phonetics, phonology, morphology, syntax, semantics, and pragmatics.</span></div></li>
+    <li><span class="n">CLO 3</span><div><b>Analysis</b><span>Analyze linguistic structures and patterns using basic descriptive frameworks to examine sounds, words, sentences, and meaning in spoken, written, and signed language.</span></div></li>
+    <li><span class="n">CLO 4</span><div><b>Language and society</b><span>Examine the relationship between language, society, and culture by analyzing linguistic variation, language change, identity, and power across different social and educational contexts.</span></div></li>
+    <li><span class="n">CLO 5</span><div><b>Ethical application</b><span>Apply foundational linguistic knowledge ethically and reflectively in educational contexts, demonstrating appreciation for linguistic diversity and informed judgment as future English language educators.</span></div></li>
+  </ol>
+</div></section>
+
+<!-- ============ PROFESSOR ============ -->
+<section id="professor"><div class="wrap">
+  <div class="head">
+    <h2>Your professor</h2>
+  </div>
+  <div class="prof">
+    <figure class="portrait"><img src="assets/professor.jpg" width="720" height="900" alt="Portrait of Carlo S. Villalona, LPT, PhD"></figure>
+    <div class="bio">
+      <h3 class="nm">Carlo S. Villalona, LPT, PhD</h3>
+      <p class="role">Instructor, BSED 2213 · Program Chair, BSEd English</p>
+      <p>An applied linguist and academic leader with more than 20 years of experience across higher education and international K–12 schooling, in the Philippines and overseas. His work has moved between the classroom and academic leadership: university teaching and curriculum coordination, curriculum and instruction, and senior school leadership, including service as a deputy headmaster and as head of an International Baccalaureate school.</p>
+      <p>Language has been at the centre of that work. He holds a PhD in Applied Linguistics, has spent his career teaching English and training teachers of English, and now chairs the BSEd English program that this course belongs to. He also prepares international learners for IELTS, TOEFL iBT, and the Digital SAT.</p>
+      <div class="creds">
+        <div><h4>Education</h4><ul>
+          <li>PhD in Applied Linguistics</li>
+          <li>MAEd in English Language and Literature Teaching</li>
+          <li>BSEd in English, cum laude</li>
+        </ul></div>
+        <div><h4>Areas of practice</h4><ul>
+          <li>Language education and applied linguistics</li>
+          <li>English proficiency test preparation</li>
+          <li>Curriculum design and academic quality assurance</li>
+          <li>Accreditation and program documentation</li>
+          <li>School and higher-education leadership</li>
+        </ul></div>
+        <div><h4>Certifications</h4><ul>
+          <li>TESOL/TEFL Trainer</li>
+          <li>Diploma in TESOL</li>
+          <li>Highfield Level 4 Education and Training</li>
+          <li>Co-Active Coaching</li>
+        </ul></div>
+        <div><h4>Contact</h4><ul>
+          <li>carlo.villalon@perpetualdalta.edu.ph<span>Official course communication goes through this address and MS Teams.</span></li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ START HERE ============ -->
+<section id="start"><div class="wrap">
+  <div class="head">
+    <h2>Start here</h2>
+    <p>Read the one-page overview first. It gives you the whole semester at a glance. Everything else is listed in the order you will need it.</p>
+  </div>
+  <div class="start">
+    <a class="doc first" href="https://docs.google.com/document/d/18o3GrhcpoEbRrc1gGf2GnGqeJKBY90igSol7eYT9ER4/view" target="_blank" rel="noopener">
+      <span class="n">Read this first</span>
+      <h3>Course Syllabus Overview</h3>
+      <p>One page: what the course is about, what you will be able to do by the end, the 18-week roadmap, how you are graded, and the core readings.</p>
+      <span class="go">Open the overview</span>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/1q691BMmcysD10RgkaWvvv0Mmy1TQaFLJ/view" target="_blank" rel="noopener">
+      <h3>Full course syllabus</h3>
+      <p>The approved syllabus with the lesson outcomes, activities, and assessments for every week.</p>
+      <span class="go">Open the syllabus</span>
+    </a>
+    <a class="doc" href="#modules">
+      <h3>Weekly modules</h3>
+      <p>Fifteen modules, one for each teaching week. Read the module before class.</p>
+      <span class="go">Go to the modules</span>
+    </a>
+    <a class="doc" href="https://drive.google.com/drive/folders/1yWI-gYEQ12bQuhagGNrovgu8VKplx9Qn" target="_blank" rel="noopener">
+      <h3>Class slides</h3>
+      <p>The slide decks used in class. New decks are added as the semester goes on.</p>
+      <span class="go">Open the slides folder</span>
+    </a>
+    <a class="doc" href="#consultation">
+      <h3>Questions?</h3>
+      <p>Message your professor on MS Teams, or come by during on-campus consultation hours.</p>
+      <span class="go">See consultation hours</span>
+    </a>
+  </div>
+</div></section>
+
+<!-- ============ ROADMAP ============ -->
+<section id="roadmap"><div class="wrap">
+  <div class="head">
+    <h2>The 18-week roadmap</h2>
+    <p>Each teaching week has one topic and one piece of work you hand in. Weeks 6, 12, and 18 are for the major examinations.</p>
+  </div>
+  <div class="roadmap">
+    <article class="term"><header><span class="wk">Weeks 1–6</span><h3>Prelim · Foundations</h3></header>
+      <div class="wkslot"><span class="w">Week 1 · Module 1</span>Class orientation · Outcome-Based Education<span class="out">You hand in: Sharing of thoughts; receive your course coverage</span></div>
+      <div class="wkslot"><span class="w">Week 2 · Module 2</span>The nature of language · scope of linguistics · linguistics in English teaching<span class="out">You hand in: Written reflection</span></div>
+      <div class="wkslot"><span class="w">Week 3 · Module 3</span>Design features of human language · language modalities (speech, writing, sign)<span class="out">You hand in: Classification worksheet</span></div>
+      <div class="wkslot"><span class="w">Week 4 · Module 4</span>Language as a system of signs · basic semiotics<span class="out">You hand in: Semiotic analysis</span></div>
+      <div class="wkslot"><span class="w">Week 5 · Module 5</span>Phonetics and phonology · the IPA · segmentals and suprasegmentals<span class="out">You hand in: Phonetic transcription worksheet</span></div>
+      <div class="wkslot ex"><span class="w">Week 6</span><b>Prelim Examination</b><span class="out" style="color:#f1d9d6">Written test and final performance-based assessment</span></div>
+    </article>
+    <article class="term"><header><span class="wk">Weeks 7–12</span><h3>Midterm · Structure of language</h3></header>
+      <div class="wkslot"><span class="w">Week 7 · Module 6</span>Morphology · word formation processes<span class="out">You hand in: Morphological analysis</span></div>
+      <div class="wkslot"><span class="w">Week 8 · Module 7</span>Syntax · sentence structure<span class="out">You hand in: Syntax worksheet</span></div>
+      <div class="wkslot"><span class="w">Week 9 · Module 8</span>Semantics and pragmatics · speech acts and implicature<span class="out">You hand in: Pragmatics analysis</span></div>
+      <div class="wkslot"><span class="w">Week 10 · Module 9</span>First and second language acquisition<span class="out">You hand in: Language acquisition comparison</span></div>
+      <div class="wkslot"><span class="w">Week 11 · Module 10</span>Sociolinguistics · identity · World Englishes and Philippine English<span class="out">You hand in: Sociolinguistic analysis worksheet</span></div>
+      <div class="wkslot ex"><span class="w">Week 12</span><b>Midterm Examination</b><span class="out" style="color:#f1d9d6">Written test and final performance-based assessment</span></div>
+    </article>
+    <article class="term"><header><span class="wk">Weeks 13–18</span><h3>Finals · Language in society</h3></header>
+      <div class="wkslot"><span class="w">Week 13 · Module 11</span>Language change · language contact in the Philippines<span class="out">You hand in: Language change worksheet</span></div>
+      <div class="wkslot"><span class="w">Week 14 · Module 12</span>Language and power<span class="out">You hand in: Critical language analysis</span></div>
+      <div class="wkslot"><span class="w">Week 15 · Module 13</span>Ethics in linguistics<span class="out">You hand in: Ethics reflection</span></div>
+      <div class="wkslot"><span class="w">Week 16 · Module 14</span>Linguistic data analysis · introduction to corpus tools<span class="out">You hand in: Linguistic data analysis</span></div>
+      <div class="wkslot"><span class="w">Week 17 · Module 15</span>Course synthesis · design a linguistics-informed learning material<span class="out">You hand in: Review output and learning material prototype</span></div>
+      <div class="wkslot ex"><span class="w">Week 18</span><b>Final Term Examination</b><span class="out" style="color:#f1d9d6">Written test and final performance-based assessment</span></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ MODULES ============ -->
+<section id="modules"><div class="wrap">
+  <div class="head">
+    <h2>Weekly modules</h2>
+    <p>Open the module for the week and read it before class. Slides are added after each topic is taught.</p>
+  </div>
+  <div class="mods">
+    <div class="wkrow">Prelim · Foundations · Weeks 1–6</div>
+    <div class="mod"><span class="no">01</span><span class="t">Class orientation · Outcome-Based Education<span class="s">Week 1</span></span><a class="open" href="https://docs.google.com/presentation/d/1Z5ZzFCWAJMZFEoVzNOWyzgsd7HemA0xQyzs1bK30vms/view" target="_blank" rel="noopener">Slides</a><a class="open" href="https://drive.google.com/file/d/1VhacYSjkOzB7zV-cI4gne3vHWmekXLZY/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">02</span><span class="t">The nature of language · scope of linguistics · linguistics in English teaching<span class="s">Week 2</span></span><a class="open" href="https://docs.google.com/presentation/d/1rQdAWYNtM3bQq4Epl8mALIjtq6DDl4MZNtvCHOwRFAw/view" target="_blank" rel="noopener">Slides</a><a class="open" href="https://drive.google.com/file/d/1MX-xu-OPj-MiKRi9A-L5opK4icqsKnKu/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">03</span><span class="t">Design features of human language · language modalities (speech, writing, sign)<span class="s">Week 3</span></span><a class="open" href="https://docs.google.com/presentation/d/1SvzvbgW8yISVzGN4PdCPb-H8Aw9DgHba25VeqmTdBDk/view" target="_blank" rel="noopener">Slides</a><a class="open" href="https://drive.google.com/file/d/1c03xh2_MrcT222VaKJv32rDVRPLwG8QO/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">04</span><span class="t">Language as a system of signs · basic semiotics<span class="s">Week 4</span></span><a class="open" href="https://docs.google.com/presentation/d/12z4Ef5UpvIfWUO4XEqW-yQ6LratOLCPgPYcDqPEvnVk/view" target="_blank" rel="noopener">Slides</a><a class="open" href="https://drive.google.com/file/d/1YxWH7jZOcr2NFtTERPwTJzs2JcPzhBGr/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">05</span><span class="t">Phonetics and phonology · the IPA · segmentals and suprasegmentals<span class="s">Week 5</span></span><a class="open" href="https://docs.google.com/presentation/d/18m6GCTeE750EdfMPp_fE8xoR8kWfbH3wRIPq9aA4FFo/view" target="_blank" rel="noopener">Slides</a><a class="open" href="https://drive.google.com/file/d/1zDiHmyX2ZYEj9HD3YW0NzA2C8B1shjVo/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="wkrow">Midterm · Structure of language · Weeks 7–12</div>
+    <div class="mod"><span class="no">06</span><span class="t">Morphology · word formation processes<span class="s">Week 7</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/1cPSETmiTrCmzHbNv2gExd--u2TJAFnMa/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">07</span><span class="t">Syntax · sentence structure<span class="s">Week 8</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/17zM3i2F2VJ1J6QDbLeAq62cU66Cb4ega/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">08</span><span class="t">Semantics and pragmatics · speech acts and implicature<span class="s">Week 9</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/1hgR-dLBKZ_NrO1xcy4XNw5W9aKSTr9DF/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">09</span><span class="t">First and second language acquisition<span class="s">Week 10</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/1z6OEzVunE9UL_dUK28FQwBs4f754Yygg/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">10</span><span class="t">Sociolinguistics · identity · World Englishes and Philippine English<span class="s">Week 11</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/1qlVRtqxPa3A8YtadLxPHCm1Muu6PG-xQ/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="wkrow">Finals · Language in society · Weeks 13–18</div>
+    <div class="mod"><span class="no">11</span><span class="t">Language change · language contact in the Philippines<span class="s">Week 13</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/1UzXTRGfIyEzj-V0hbvq4fgY2Vzqk_vJn/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">12</span><span class="t">Language and power<span class="s">Week 14</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/1jmU5y94O-mqsPnnFtyR2PHfBtCNKA5Tf/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">13</span><span class="t">Ethics in linguistics<span class="s">Week 15</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/1WoF3qrOHYFdUnDFgXvAxDHV8zOYI_q1m/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">14</span><span class="t">Linguistic data analysis · introduction to corpus tools<span class="s">Week 16</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/1zG28K34hhqmwlWQuA2_cwdI9IOhnqKoQ/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+    <div class="mod"><span class="no">15</span><span class="t">Course synthesis · design a linguistics-informed learning material<span class="s">Week 17</span></span><span class="open soft">Slides soon</span><a class="open" href="https://drive.google.com/file/d/1hk0U4WmetWX_gPII4Entx6JN36aqxzvf/view" target="_blank" rel="noopener">Open module (PDF)</a></div>
+  </div>
+  <p class="note"><b>Can't open a file?</b> If Google Drive says "Request access", sign in with your Perpetual email and try again. If it still doesn't open, send a message on MS Teams.</p>
+</div></section>
+
+<!-- ============ GRADING ============ -->
+<section id="grading"><div class="wrap">
+  <div class="head">
+    <h2>How your grade is built</h2>
+    <p>You receive a grade for each term: Prelim, Midterm, and Final. Each term grade is built the same way.</p>
+  </div>
+  <div class="bars">
+    <div class="bar big"><span class="nm">Class standing<small>The three parts below make up this 70%</small></span><span class="track"><i style="width:70%"></i></span><span class="v">70%</span></div>
+    <div class="bar"><span class="nm">Performance-based assessments<small>Written tasks, performance tasks, research work</small></span><span class="track"><i style="width:50%"></i></span><span class="v">50%</span></div>
+    <div class="bar"><span class="nm">Recitation, participation, seatwork</span><span class="track"><i style="width:30%"></i></span><span class="v">30%</span></div>
+    <div class="bar"><span class="nm">Attendance and assignments</span><span class="track"><i style="width:20%"></i></span><span class="v">20%</span></div>
+    <div class="bar big"><span class="nm">Major examination<small>Prelim, Midterm, or Final Term Examination</small></span><span class="track"><i style="width:30%"></i></span><span class="v">30%</span></div>
+  </div>
+  <div class="gradegrid" style="margin-top:16px">
+    <div class="sheet">
+      <h3>Term grade</h3>
+      <p class="formula">Class standing (70%) + Major exam (30%)</p>
+      <p style="margin:0;font-size:16.5px">Within class standing, performance-based assessments count for half, recitation and seatwork for 30%, and attendance and assignments for 20%.</p>
+    </div>
+    <div class="sheet">
+      <h3>Final grade</h3>
+      <p class="formula">(Prelim + Midterm + Final) ÷ 3</p>
+      <p style="margin:0;font-size:16.5px">The three term grades count equally. The minimum passing grade is <b>75%</b>, or its equivalent of <b>3.0</b>.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ READINGS ============ -->
+<section id="readings"><div class="wrap">
+  <div class="head">
+    <h2>Readings</h2>
+    <p>The core readings are the backbone of the course. Each module tells you which parts to read that week.</p>
+  </div>
+  <div class="read">
+    <details open>
+      <summary><span>Core readings <small>· 4 titles</small></span></summary>
+      <ol>
+        <li>Yule, G. (2022). <i>The study of language</i> (8th ed.). Cambridge University Press.</li>
+        <li>Department of Linguistics, The Ohio State University. (2022). <i>Language files: Materials for an introduction to language and linguistics</i> (13th ed.). The Ohio State University Press.</li>
+        <li>Rowe, B. M., &amp; Levine, D. P. (2022). <i>A concise introduction to linguistics</i> (6th ed.). Routledge.</li>
+        <li>Borlongan, A. M. (Ed.). (2022). <i>Philippine English: Development, structure, and sociology of English in the Philippines</i>. Routledge.</li>
+      </ol>
+    </details>
+    <details>
+      <summary><span>Further references <small>· 6 titles, from the approved syllabus</small></span></summary>
+      <ol>
+        <li>Chapelle, C. A. (2020). <i>The concise encyclopedia of applied linguistics</i>. Wiley Blackwell.</li>
+        <li>English, F., &amp; Marr, T. (2023). <i>Why do linguistics?: Reflective linguistics and the study of language</i> (2nd ed.). Bloomsbury Publishing.</li>
+        <li>Harrington, K., &amp; Ronan, P. (2023). <i>Demystifying corpus linguistics for English language teaching</i>. Springer.</li>
+        <li>Meyer, C. F. (2023). <i>English corpus linguistics: An introduction</i> (2nd ed.). Cambridge University Press.</li>
+        <li>Nazari, N. A., &amp; Riazi, A. M. (2024). <i>Adaptable English language teaching: Advances and frameworks for responding to new circumstances</i>. Routledge.</li>
+        <li>Stefanowitsch, A. (2020). <i>Corpus linguistics: A guide to the methodology</i>. Language Science Press.</li>
+      </ol>
+    </details>
+  </div>
+  <p class="note">For access to these books, check with the Learning Resource Center or ask your professor.</p>
+</div></section>
+
+<!-- ============ CONSULTATION ============ -->
+<section id="consultation"><div class="wrap">
+  <div class="head">
+    <h2>Consultation</h2>
+    <p>Questions about a lesson, a task, or your grade are always welcome. Here is how to reach your professor.</p>
+  </div>
+  <div class="consult">
+    <div class="pol">
+      <h3>MS Teams</h3>
+      <p><b>Monday to Friday, 8:00 AM – 8:00 PM</b></p>
+      <p style="margin:0">Send a message any time within these hours. Expect a reply within 24 hours.</p>
+    </div>
+    <div class="pol">
+      <h3>On campus</h3>
+      <p><b>Mondays, 9:00 – 11:00 AM<br>Wednesdays, 9:00 AM – 4:30 PM</b></p>
+      <p style="margin:0">For urgent concerns, see your professor in person during these hours.</p>
+    </div>
+    <div class="pol">
+      <h3>Email</h3>
+      <div class="mail"><span id="em">carlo.villalon@perpetualdalta.edu.ph</span><button type="button" id="copy">Copy</button></div>
+      <p style="margin:0">Write from your Perpetual email and put <b>BSED 2213</b> in the subject line.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="quote"><div class="wrap">
+  <blockquote>Every learner walks into an English class already speaking a language. <mark>Linguistics teaches us to start from there.</mark></blockquote>
+  <cite>BSED 2213 · Introduction to Linguistics</cite>
+</div></div>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Class site maintained by Carlo S. Villalona, LPT, PhD, for BSED 2213 Introduction to Linguistics, College of Arts, Sciences and Education, UPHSD Molino Campus. It is not an official University website. Materials are for use in this class only.</p>
+  <p style="margin-top:10px">For dates and deadlines, this website takes precedence over the modules and other course files.</p>
+</div></footer>
+
+<script>
+(function(){
+  var b=document.getElementById('copy'),e=document.getElementById('em');
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
+    if(navigator.clipboard){navigator.clipboard.writeText(e.textContent).then(done,function(){})}
+    else{var r=document.createRange();r.selectNode(e);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(x){}}
+  });
+  var links=[].slice.call(document.querySelectorAll('.nav li a')),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[x.target.id];if(a){a.classList.add('on')}}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
+})();
+</script>
+
+</body>
+</html>
