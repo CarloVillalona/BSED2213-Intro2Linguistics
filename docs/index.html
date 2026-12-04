@@ -9,7 +9,7 @@
 <title>Introduction to Linguistics · BSED 2213</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Public+Sans:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --plum:#5c0f1c;        /* hero and footer ground */
@@ -307,10 +307,10 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;backgroun
 .mail button{font-family:var(--display);font-weight:700;font-size:14px;border:0;background:var(--plum);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
 
 /* quote and footer */
-.quote{padding:96px 0}
-.quote blockquote{margin:0;max-width:22em;font-family:var(--head);font-weight:600;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.16;letter-spacing:-.02em}
-.quote blockquote mark{background:linear-gradient(transparent 62%,var(--marigold) 62%);color:inherit}
-.quote cite{display:block;margin-top:20px;font-style:normal;font-family:var(--display);font-size:15px;color:var(--muted)}
+.quote{padding:96px 0;background:#fff}
+.quote blockquote{margin:0;max-width:22em;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.16;letter-spacing:-.02em}
+.quote blockquote mark{background:linear-gradient(transparent 62%,#f2b705 62%);color:inherit}
+.quote cite{display:block;margin-top:20px;font-style:normal;font-family:var(--display);font-size:15px;color:#6b5b5e}
 footer{background:var(--plum);color:#f1d9d6;padding:36px 0;font-size:15.5px}
 footer p{margin:0;max-width:52em}
 
@@ -485,6 +485,27 @@ footer p{margin:0;max-width:52em}
 @media (max-width:700px){.season-bubble{font-size:14px;margin-top:22px}}
 @media (prefers-reduced-motion:reduce){.season-wave .lt{animation:none}}
 @media print{.season-layer,.season-bubble{display:none}}
+
+/* ===== Panoramic header with title overlay ===== */
+.hero.banner .stage{position:relative;max-width:1400px;margin:0 auto}
+.hero.banner .stage picture{max-width:none;margin:0}
+.hero.banner .stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 46% 40% at 50% 47%,rgba(30,4,8,.78) 0%,rgba(30,4,8,.5) 45%,rgba(30,4,8,0) 78%)}
+.overlay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4%;transform:translateY(-3%)}
+.overlay p{max-width:none}
+.overlay .code{font-family:"Cinzel",Georgia,serif;font-weight:700;letter-spacing:.42em;padding-left:.42em;
+  font-size:clamp(.8rem,1.9vw,1.55rem);color:#fbe7a6;text-shadow:0 2px 6px rgba(0,0,0,.85);margin:0 0 .25em}
+.overlay .code::before,.overlay .code::after{content:"";display:inline-block;vertical-align:middle;width:clamp(18px,4vw,64px);height:1px;margin:0 .7em;
+  background:linear-gradient(90deg,rgba(242,183,5,0),#f2d27a,rgba(242,183,5,0))}
+.overlay .big{margin:0;font-family:"Cinzel Decorative","Cinzel",Georgia,serif;font-weight:900;line-height:1.02;letter-spacing:.02em;
+  font-size:clamp(1.9rem,6.6vw,5.6rem);
+  background:linear-gradient(180deg,#fff6d6 0%,#f7d77b 38%,#d79a1c 62%,#fbe3a0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 2px rgba(40,6,10,.9)) drop-shadow(0 0 18px rgba(0,0,0,.55))}
+.overlay .tag{margin:.55em 0 0;font-style:italic;color:#fff3dc;font-size:clamp(.78rem,1.6vw,1.3rem);text-shadow:0 2px 6px rgba(0,0,0,.9)}
+/* longer title: two lines, slightly smaller, so it stays in the centre column over the globe */
+.overlay .big{font-size:clamp(1.6rem,4.8vw,4.4rem);line-height:1.04}
+@media (max-width:700px){.hero.banner .stage::after{background:radial-gradient(ellipse 70% 52% at 50% 48%,rgba(30,4,8,.75),rgba(30,4,8,0) 85%)}}
 </style>
 </head>
 <body>
@@ -507,14 +528,21 @@ footer p{margin:0;max-width:52em}
 </nav>
 
 <header class="hero banner" id="top">
-  <picture>
-    <source media="(max-width:700px)" srcset="assets/hero-sm.jpg">
-    <img class="bannerimg" src="assets/hero.jpg" width="2000" height="667" alt="An open book on a library desk with a glowing globe rising from its pages, surrounded by symbols of language study: speech bubbles in different scripts, a syntax tree, sound waves, an ear, lips with the phonetic symbols p, t and k, a brain, a magnifying glass, and a group of people joined by puzzle pieces.">
-  </picture>
+  <div class="stage">
+    <picture>
+      <source media="(max-width:700px)" srcset="assets/hero-sm.jpg" width="900" height="562">
+      <img class="bannerimg" src="assets/hero.jpg" width="2000" height="667" alt="Panoramic illustration of a library desk at golden hour. An open book glows in the centre, and from it rises a translucent globe with a human profile. Around it float symbols of language study: speech bubbles holding the letters A, あ, 文 and ñ, a syntax tree, an ear with sound waves, a brain, lips with the phonetic symbols [p], [t] and [k], a magnifying glass over a printed page, and puzzle pieces above a group of people. Headphones and a stack of books sit on the left.">
+    </picture>
+    <div class="overlay" aria-hidden="true">
+      <p class="code">BSED 2213</p>
+      <p class="big">Introduction to<br>Linguistics</p>
+      <p class="tag">How language works, from sounds to society</p>
+    </div>
+  </div>
   <div class="wrap">
     <div class="titleblock">
       <p class="course"><b>BSED 2213</b> &nbsp;3 units &nbsp;|&nbsp; 2nd Semester, AY 2026–2027</p>
-      <h1 class="ttl">Introduction to Linguistics</h1>
+      <h1 class="vh">Introduction to Linguistics</h1>
       <p class="lede">Class site for BSEd major in English students at the University of Perpetual Help System DALTA, Molino Campus. Everything you need for the semester is here: what the course covers, the 18-week roadmap, the weekly modules, and how you are graded.</p>
     </div>
     <div class="btns">
@@ -858,7 +886,7 @@ footer p{margin:0;max-width:52em}
 </div></section>
 
 <div class="quote"><div class="wrap">
-  <blockquote>Every learner walks into an English class already speaking a language. <mark>Linguistics teaches us to start from there.</mark></blockquote>
+  <blockquote>Every language is a complete system, built from sounds and shaped by the people who speak it. <mark>To study linguistics is to learn to listen before we judge.</mark></blockquote>
   <cite>BSED 2213 · Introduction to Linguistics</cite>
 </div></div>
 
